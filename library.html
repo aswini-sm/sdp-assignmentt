@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Management System</title>
+
+<style>
+:root{
+    --bg:#0b0b0f;
+    --panel:#141418;
+    --card:#1c1c22;
+    --text:#e5e5e5;
+    --muted:#9a9a9a;
+    --accent:#e50914;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:"Segoe UI", system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* NAV */
+.nav{
+    position:sticky;
+    top:0;
+    background:linear-gradient(to bottom, rgba(11,11,15,0.95), rgba(11,11,15,0.6));
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    z-index:10;
+}
+.logo{
+    font-size:22px;
+    font-weight:700;
+}
+.logo span{color:var(--accent)}
+.nav a{
+    color:var(--muted);
+    text-decoration:none;
+    margin-left:30px;
+}
+.nav a:hover{color:var(--text)}
+
+/* HERO */
+.hero{
+    padding:80px 50px 50px;
+    background:
+      linear-gradient(to top, var(--bg), transparent),
+      radial-gradient(circle at top left, #1f1f2e, transparent 60%);
+}
+.hero h1{
+    font-size:44px;
+    margin-bottom:10px;
+}
+.hero p{color:var(--muted);max-width:520px}
+
+/* STATS */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:30px 50px;
+}
+.stat{
+    background:var(--panel);
+    border-radius:14px;
+    padding:22px;
+}
+.stat h2{margin:0;font-size:34px}
+.stat span{color:var(--muted);font-size:14px}
+
+/* SECTION */
+.section{
+    padding:30px 50px;
+}
+.section h2{
+    margin-bottom:16px;
+    font-size:22px;
+}
+
+/* BOOK RAIL */
+.rail{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{
+    background:#2a2a35;
+    border-radius:10px;
+}
+
+/* BOOK CARD */
+.book{
+    min-width:170px;
+    height:260px;
+    background:linear-gradient(180deg,#23232c,#141418);
+    border-radius:14px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    position:relative;
+    box-shadow:0 15px 35px rgba(0,0,0,0.7);
+    transition:0.25s;
+}
+.book:hover{
+    transform:scale(1.08);
+}
+
+/* PROFILE PIC */
+.avatar{
+    position:absolute;
+    top:14px;
+    left:14px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    font-size:14px;
+    color:white;
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+    box-shadow:0 0 0 3px rgba(0,0,0,0.6),
+               0 8px 20px rgba(0,0,0,0.8);
+}
+
+.book h4{
+    margin:0;
+    font-size:15px;
+}
+.book small{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* FAB */
+.fab{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    cursor:pointer;
+    box-shadow:0 20px 40px rgba(0,0,0,0.8);
+}
+.fab:hover{transform:scale(1.1)}
+
+footer{
+    padding:30px;
+    text-align:center;
+    color:#6f6f6f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+    <div class="logo"><span>L</span>ibrary</div>
+    <div>
+        <a href="#">Dashboard</a>
+        <a href="#">Books</a>
+        <a href="#">Members</a>
+        <a href="#">Admin</a>
+    </div>
+</div>
+
+<div class="hero">
+    <h1>Library Dashboard</h1>
+    <p>Professional overview of your library collection and activity.</p>
+</div>
+
+<div class="stats">
+    <div class="stat"><h2>1,248</h2><span>Total Books</span></div>
+    <div class="stat"><h2>312</h2><span>Issued</span></div>
+    <div class="stat"><h2>936</h2><span>Available</span></div>
+    <div class="stat"><h2>184</h2><span>Members</span></div>
+</div>
+
+<div class="section">
+    <h2>Popular Titles</h2>
+    <div class="rail">
+        <div class="book">
+            <div class="avatar">RC</div>
+            <h4>Clean Code</h4>
+            <small>Robert C. Martin</small>
+        </div>
+        <div class="book">
+            <div class="avatar">JK</div>
+            <h4>Harry Potter</h4>
+            <small>J.K. Rowling</small>
+        </div>
+        <div class="book">
+            <div class="avatar">PC</div>
+            <h4>The Alchemist</h4>
+            <small>Paulo Coelho</small>
+        </div>
+        <div class="book">
+            <div class="avatar">JC</div>
+            <h4>Atomic Habits</h4>
+            <small>James Clear</small>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>New Arrivals</h2>
+    <div class="rail">
+        <div class="book">
+            <div class="avatar">SR</div>
+            <h4>AI Foundations</h4>
+            <small>Stuart Russell</small>
+        </div>
+        <div class="book">
+            <div class="avatar">RB</div>
+            <h4>Cloud Native</h4>
+            <small>Rajkumar Buyya</small>
+        </div>
+        <div class="book">
+            <div class="avatar">JV</div>
+            <h4>Data Science</h4>
+            <small>Jake VanderPlas</small>
+        </div>
+    </div>
+</div>
+
+<div class="fab">+</div>
+
+<footer>
+    © 2026 Library Management System · Netflix Dark Edition
+</footer>
+
+</body>
+</html>
